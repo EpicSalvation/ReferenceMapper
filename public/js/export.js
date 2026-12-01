@@ -2,13 +2,16 @@ import { layoutLegend } from './layout.js';
 
 // Client-side image export: standalone SVG and PNG. Nothing is sent to the server.
 
-export const ATTRIBUTION = 'Cross-reference data: openbible.info (CC-BY)';
+// CC-BY 4.0 section 3(a)(1)(c) wants the license named and its URI given. An exported
+// PNG cannot carry a hyperlink, so the URI is drawn as a second footer line.
+export const ATTRIBUTION = 'Cross-reference data: openbible.info (CC-BY 4.0)';
+export const ATTRIBUTION_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 const LINE_KEY = [
   { text: 'Solid: references from this verse', dashed: false },
   { text: 'Dashed: references to this verse', dashed: true },
 ];
 const HEADER = 38;
-const FOOTER = 26;
+const FOOTER = 40; // two 11px attribution lines: the credit, then the license URI
 
 const escapeXml = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -32,7 +35,8 @@ export function buildStandaloneSvgString(innerMarkup, { title, width, height, ba
     `<text x="14" y="26" ${font} font-size="18" font-weight="700" fill="${escapeXml(color)}">${escapeXml(title)}</text>`,
     `<g transform="translate(0 ${HEADER})">${innerMarkup}</g>`,
     key.rows ? `<g transform="translate(0 ${HEADER + height + 8})">${key.items.map((it, i) => `<rect x="${it.x}" y="${it.y + 2}" width="10" height="10" rx="2" fill="${escapeXml(legend[i].color)}"/><text x="${it.x + 16}" y="${it.y + 11}" ${font} font-size="12" fill="${escapeXml(color)}">${escapeXml(it.name)}</text>`).join('')}${lineKey.items.map((it, i) => `<line x1="${it.x}" y1="${lineKeyY + it.y + 7}" x2="${it.x + 30}" y2="${lineKeyY + it.y + 7}" stroke="${escapeXml(color)}" stroke-width="2"${LINE_KEY[i].dashed ? ' stroke-dasharray="7 4"' : ''}/><text x="${it.x + 36}" y="${lineKeyY + it.y + 11}" ${font} font-size="12" fill="${escapeXml(color)}">${escapeXml(it.name)}</text>`).join('')}</g>` : '',
-    `<text x="14" y="${total - 9}" ${font} font-size="11" fill="${escapeXml(color)}" fill-opacity="0.7">${escapeXml(ATTRIBUTION)}</text>`,
+    `<text x="14" y="${total - 23}" ${font} font-size="11" fill="${escapeXml(color)}" fill-opacity="0.7">${escapeXml(ATTRIBUTION)}</text>`,
+    `<text x="14" y="${total - 9}" ${font} font-size="11" fill="${escapeXml(color)}" fill-opacity="0.7">${escapeXml(ATTRIBUTION_LICENSE_URL)}</text>`,
     '</svg>',
   ].join('');
 }

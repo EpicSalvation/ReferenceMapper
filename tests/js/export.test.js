@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildStandaloneSvgString, exportFilename, ATTRIBUTION } from '../../public/js/export.js';
+import { buildStandaloneSvgString, exportFilename, ATTRIBUTION, ATTRIBUTION_LICENSE_URL } from '../../public/js/export.js';
 
 const opts = { title: 'John 3:16 & friends <x>', width: 800, height: 400, background: '#14161a', color: '#e6e8eb' };
 const svg = buildStandaloneSvgString('<g><path d="M0 0"/></g>', opts);
@@ -16,8 +16,19 @@ test('standalone svg has xmlns, viewBox with extra header/footer height, and the
 test('title is XML-escaped and attribution is present', () => {
   assert.ok(svg.includes('John 3:16 &amp; friends &lt;x&gt;'));
   assert.ok(!svg.includes('<x>'));
-  assert.equal(ATTRIBUTION, 'Cross-reference data: openbible.info (CC-BY)');
+  assert.equal(ATTRIBUTION, 'Cross-reference data: openbible.info (CC-BY 4.0)');
   assert.ok(svg.includes(ATTRIBUTION));
+});
+
+test('attribution names the data license version and gives its URI', () => {
+  assert.match(ATTRIBUTION, /CC-BY 4\.0/);
+  assert.equal(ATTRIBUTION_LICENSE_URL, 'https://creativecommons.org/licenses/by/4.0/');
+  assert.ok(svg.includes(ATTRIBUTION_LICENSE_URL), 'license URI is drawn in the image');
+  // Both footer lines must sit inside the image, above its bottom edge.
+  const total = +/viewBox="0 0 800 (\d+)"/.exec(svg)[1];
+  for (const m of svg.matchAll(/<text x="14" y="(\d+)"[^>]*>(?:Cross-reference|https)/g)) {
+    assert.ok(+m[1] < total, `footer baseline ${m[1]} is above the bottom edge ${total}`);
+  }
 });
 
 test('no external references and background is painted', () => {
