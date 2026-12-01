@@ -19,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-Scope of the MIT license above
-
-The MIT license covers the ReferenceMapper software only: the PHP, JavaScript,
-CSS and HTML in this repository, together with its build scripts, tests and
-documentation.
-
-It does not cover the bundled cross-reference dataset. `cross_references.txt`,
-and any database built from it (`data/refs.sqlite`), come from openbible.info
-(https://www.openbible.info/labs/cross-references/) and remain licensed under
-the Creative Commons Attribution 4.0 International license (CC-BY 4.0,
-https://creativecommons.org/licenses/by/4.0/). That data is not relicensed
-here. If you redistribute it, a database built from it, or images derived from
-it, keep the openbible.info attribution and the CC-BY 4.0 notice.

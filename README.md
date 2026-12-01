@@ -83,6 +83,6 @@ Verse text for the selected connection via a bible.api account; the detail panel
 
 ## Data and license
 
-The software in this repository is MIT licensed; see [LICENSE](LICENSE). The MIT grant covers the code only.
+The software in this repository is MIT licensed; see [LICENSE](LICENSE). The MIT grant covers the code only — [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) sets out that boundary.
 
 Cross-reference data: [openbible.info](https://www.openbible.info/labs/cross-references/), licensed [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). `cross_references.txt`, and the `data/refs.sqlite` built from it, are not covered by the MIT license and remain under CC-BY 4.0. Attribution appears in the page footer and on every exported image.
